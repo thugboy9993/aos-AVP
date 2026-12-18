@@ -36,13 +36,6 @@ jobs:
           repo sync -j 4
           repo forall -c 'git checkout -t $REPO_REMOTE/$REPO_RREV'
 
-      - name: swap Video to my v6.6 fork
-        run: |
-          cd nova/Video
-          git remote add myfork https://github.com/thugboy9993/aos-Video.git
-          git fetch myfork v6.6
-          git checkout -B v6.6 myfork/v6.6
-
       - name: Build debug APK (armeabi-v7a only)
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
