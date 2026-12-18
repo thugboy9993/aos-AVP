@@ -42,12 +42,15 @@ jobs:
           export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
           cd nova/Video
           ./gradlew assembleNoamazonDebug -Pandroid.injected.build.abi=armeabi-v7a -x lint -x lintDebug -x :MediaLib:lintDebug --no-daemon
-          echo "--- Real APKs in outputs ---"
-          find /home/runner/work -path "*/outputs/apk/*" -name "*.apk" -print
+          echo "--- APK locations ---"
+          find "$GITHUB_WORKSPACE/nova" -path "*/build/outputs/*" -name "*.apk" -print || true
+          find "$GITHUB_WORKSPACE/nova" -path "*/build/intermediates/apk/*" -name "*.apk" -print || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: avp-armeabi-v7a-debug
           if-no-files-found: warn
-          path: nova/Video/build/outputs/apk/noamazon/debug/*.apk
-          
+          path: |
+            nova/**/build/outputs/**/*.apk
+            nova/**/build/intermediates/apk/**/*.apk
+            
