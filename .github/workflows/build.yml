@@ -2,7 +2,7 @@ name: Build armeabi-v7a APK
 
 on:
   push:
-    branches: [ v6.6 ]
+    branches: [ nova ]
   workflow_dispatch:
 
 jobs:
@@ -11,8 +11,15 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Point submodules to upstream (keep Video on my fork)
+        run: |
+          sed -i 's|\.\./|https://github.com/nova-video-player/|g' .gitmodules
+          git config -f .gitmodules submodule.Video.url https://github.com/thugboy9993/aos-Video.git
+          git submodule sync --recursive
+          git submodule update --init --recursive
+          git -C Video fetch origin v6.6
+          git -C Video checkout v6.6
 
       - uses: actions/setup-java@v4
         with:
