@@ -38,6 +38,8 @@ jobs:
             (yes || true) | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
           fi
 
+          find . -maxdepth 4 -path '*/build.gradle' -exec sed -i "s/proguard-android\.txt/proguard-android-optimize.txt/g" {} +
+
           GRADLEW_PATH="$(find . -maxdepth 3 -name gradlew -type f | head -n 1)"
           PROJECT_DIR="$(dirname "$GRADLEW_PATH")"
           cd "$PROJECT_DIR"
