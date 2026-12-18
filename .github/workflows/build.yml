@@ -35,8 +35,18 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ -x "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+            (yes || true) | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
           fi
+
+          GRADLEW_PATH="$(find . -maxdepth 3 -name gradlew -type f | head -n 1)"
+          echo "Found gradlew at: $GRADLEW_PATH"
+          if [ -z "$GRADLEW_PATH" ]; then
+            ls -la
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$GRADLEW_PATH")"
+          cd "$PROJECT_DIR"
           chmod +x gradlew
           ./gradlew assembleDebug -Pandroid.injected.build.abi=armeabi-v7a --no-daemon --stacktrace
 
